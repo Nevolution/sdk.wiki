@@ -29,4 +29,14 @@ Limitations
 Write an Effective Decorator
 ------------------------------
 
+Optional: let user config your decorator
+-----------------------------------------
+
+There are two activities for users to config your decorator, refer to **BundleSettingsActivity** and **BundleActionActivity** in [Manifest.xml](https://github.com/oasisfeng/nevolution/blob/master/decorators/bundle/src/main/AndroidManifest.xml).
+
+1. For package level configuration called "Settings Activity", user could enter your activity by click "settings" icon upon your decorator description card. 
+1. For notification level configuration called "Action Activity", will display an action item at bottom when user choose one notification which your decorator is enabled for that package. Your activity should provide an icon to show, which will multiply color #76ff03 , and provide an description text when user long click the icon. At present we haven't provide performing action by sending broadcast or any other, if you think this is necessary please let us know.
+
+
+
 *TODO*
