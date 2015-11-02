@@ -26,8 +26,8 @@ Limitations
 * Before Android 6.0, due to platform limitation, the status-bar icon of the original notification can not be restored if any part of the notification is altered. We are still working on a proper solution. At present, if the icon is very important for your decorator, please file a feature request with the app name and icon PNG file (in xxhdpi, extracted from that app) on the issue tracker. We'll ship the icon with Nevolution app, so your decorator could duplicate the required status bar icon in the altered notification.
 
 
-Provide Settings UI for Your Decorator (Optional)
----------------------------------------------------
+Settings UI for Your Decorator (Optional)
+-------------------------------------------
 
 For advanced decorator, settings UI provides essential flexibility. Nevolution will show a setting button on the decorator configuration UI, if your decorator declares its own setting activity like this: ([code snippet from Bundle decorator](https://github.com/oasisfeng/nevolution/blob/master/decorators/bundle/src/main/AndroidManifest.xml))
 
@@ -46,8 +46,8 @@ The `action`, `category` and data `scheme` must be exact the same, while `ssp`/`
 After user changed the settings, you must call `Activity.setResult(RESULT_OK)` to notify Nevolution to re-process the affected notifications with your decorator.
 
 
-Provide Additional Action in Nevolution (Optional)
-----------------------------------------------------
+Additional Action in Nevolution (Optional)
+--------------------------------------------
 
 In advanced scenarios, your decorator could provide some special actions for user to invoke on selected notification. These actions are shown as action buttons on the toolbar in Nevolution, only for notifications from the apps your decorated is activated for. (same scope as your decorator itself)
 
