@@ -30,46 +30,6 @@ Limitations
 * Notification can only be altered, but not removed by 3rd-party decorators at present. It's a design choice to prevent notification loss caused by bugs or mis-configured settings in decorators. If you have different opinion on this decision, please feel free to discuss with us in the community.
 
 
-Settings UI for Your Decorator (Optional)
--------------------------------------------
-
-For advanced decorator, settings UI provides essential flexibility. Nevolution will show a setting button on the decorator configuration UI, if your decorator declares its own setting activity like this: ([code snippet from Bundle decorator](https://github.com/oasisfeng/nevolution/blob/master/decorators/bundle/src/main/AndroidManifest.xml))
-
-    <activity ...>
-        <intent-filter>
-            <action android:name="android.intent.action.EDIT" />
-            <category android:name="android.intent.category.PREFERENCE" />
-            <data android:scheme="decorator"
-                  android:ssp="com.oasisfeng.nevo.decorators.bundle.BundleDecorator" tools:ignore="UnusedAttribute"
-                  android:host="com.oasisfeng.nevo.decorators.bundle.BundleDecorator" />
-        </intent-filter>
-    </activity>
-
-The `action`, `category` and data `scheme` must be exact the same, while `ssp`/`host` should point to your decorator class. Since `android:ssp` was added in Android 4.4, if your decorator supports Android 4.3, `android:host` must be provided as an extra alternative for backward compatibility. Settings activity can also be shared by multiple decorators, just declare multiple `ssp`/`host` for all the corresponding decorators.
-
-After user changed the settings, you must call `Activity.setResult(RESULT_OK)` to notify Nevolution to re-process the affected notifications with your decorator.
-
-
-Additional Action in Nevolution (Optional)
---------------------------------------------
-
-In advanced scenarios, your decorator could provide some special actions for user to invoke on selected notification. These actions are shown as action buttons on the toolbar in Nevolution, only for notifications from the apps your decorated is activated for. (same scope as your decorator itself)
-
-Use the following intent-filter protocol to define the actions within the activity to be started when the action is triggered by user.
-
-    <activity ...>
-        <intent-filter android:icon="@android:drawable/ic_menu_edit" android:label="@string/decorator_bundle_action">
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.SELECTED_ALTERNATIVE" />
-            <data android:scheme="decorator"
-                android:ssp="com.oasisfeng.nevo.decorators.bundle.BundleDecorator" tools:ignore="UnusedAttribute"
-                android:host="com.oasisfeng.nevo.decorators.bundle.BundleDecorator" />
-        </intent-filter>
-    </activity>
-
-The `action`, `category` and `data` are just like the setting activity, except you need to provide an `icon` and `label` for the action. The icon should be pure white with alpha transparent background (thus tintable). Currently only activity is supported for action target, if you believe the broadcast or service better suits your decorator, please let us know in the community.
-
-
 Write an Effective Decorator
 ------------------------------
 
