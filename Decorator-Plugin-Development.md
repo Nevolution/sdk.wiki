@@ -16,6 +16,20 @@ Decorator is implemented by extending `NevoDecoratorService` class. It has two b
 * **onNotificationRemoved()** receives the event of notification removal. Nothing can be applied here except for invoking notification operation APIs on `NevoDecoratorService`. It's commonly used to keep internal state synchronized with notification visibility state.
 
 
+Formula Request
+-----------------
+
+Decorator with UI can request itself to be added to formula of specific app, with the follow activity API:
+
+```
+startActivityForResult(new Intent("com.oasisfeng.nevo.action.ACTIVATE_DECORATOR")
+        .putExtra("nevo.decorator", new ComponentName(this, MyDecorator.class))
+        .putExtra("nevo.target", "com.example.target.app"), requestCode);
+```
+
+To request removal from formula, use action `com.oasisfeng.nevo.action.DEACTIVATE_DECORATOR` instead.
+
+
 Sample Projects
 -----------------
 * [WeChat Modernized](https://github.com/Nevolution/decorator-wechat)
