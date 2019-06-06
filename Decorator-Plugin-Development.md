@@ -19,7 +19,7 @@ Decorator is implemented by extending `NevoDecoratorService` class. It has two b
 Formula Request
 -----------------
 
-Decorator with UI can request itself to be added to formula of specific app, with the follow activity API:
+Decorator with UI can request itself to be added to formula of specific app, with this activity API:
 
 ```
 startActivityForResult(new Intent("com.oasisfeng.nevo.action.ACTIVATE_DECORATOR")
